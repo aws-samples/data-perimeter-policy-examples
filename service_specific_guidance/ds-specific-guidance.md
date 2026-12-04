@@ -49,39 +49,27 @@ If you want to restrict access so that your identities cannot view resources tha
 
 ## List of service APIs reviewed against data perimeter control objectives
 
+The service APIs covered in this review are based on botocore version [1.43.29](https://github.com/boto/botocore/tree/1.43.29/botocore).
+
 * AcceptSharedDirectory
 * AddIpRoutes
-* AddRegion
 * AddTagsToResource
-* CancelSchemaExtension
 * ConnectDirectory
-* CreateAlias
 * CreateComputer
-* CreateConditionalForwarder
 * CreateDirectory
-* CreateHybridAD
 * CreateLogSubscription
 * CreateMicrosoftAD
 * CreateSnapshot
-* CreateTrust
-* DeleteADAssessment
-* DeleteConditionalForwarder
 * DeleteDirectory
 * DeleteLogSubscription
-* DeleteSnapshot
-* DeleteTrust
-* DeregisterCertificate
 * DeregisterEventTopic
-* DescribeADAssessment
 * DescribeCAEnrollmentPolicy
 * DescribeCertificate
-* DescribeClientAuthenticationSettings
 * DescribeConditionalForwarders
 * DescribeDirectories
 * DescribeDirectoryDataAccess
 * DescribeDomainControllers
 * DescribeEventTopics
-* DescribeHybridADUpdate
 * DescribeLDAPSSettings
 * DescribeRegions
 * DescribeSettings
@@ -89,18 +77,10 @@ If you want to restrict access so that your identities cannot view resources tha
 * DescribeSnapshots
 * DescribeTrusts
 * DescribeUpdateDirectory
-* DisableCAEnrollmentPolicy
-* DisableClientAuthentication
 * DisableDirectoryDataAccess
-* DisableLDAPS
 * DisableRadius
 * DisableSso
-* EnableCAEnrollmentPolicy
-* EnableClientAuthentication
-* EnableDirectoryDataAccess
-* EnableLDAPS
 * EnableRadius
-* EnableSso
 * GetDirectoryLimits
 * GetSnapshotLimits
 * ListADAssessments
@@ -109,23 +89,10 @@ If you want to restrict access so that your identities cannot view resources tha
 * ListLogSubscriptions
 * ListSchemaExtensions
 * ListTagsForResource
-* RegisterCertificate
 * RegisterEventTopic
-* RejectSharedDirectory
 * RemoveIpRoutes
-* RemoveRegion
 * RemoveTagsFromResource
 * ResetUserPassword
-* RestoreFromSnapshot
 * ShareDirectory
-* StartADAssessment
 * StartSchemaExtension
-* UnshareDirectory
-* UpdateConditionalForwarder
-* UpdateDirectorySetup
-* UpdateHybridAD
 * UpdateNumberOfDomainControllers
-* UpdateRadius
-* UpdateSettings
-* UpdateTrust
-* VerifyTrust

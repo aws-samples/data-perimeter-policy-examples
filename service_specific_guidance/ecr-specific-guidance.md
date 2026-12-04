@@ -33,10 +33,23 @@ If you want to restrict access to trusted resources for your identities, conside
 If you want to restrict access to your networks to trusted resources, consider implementing this control:
 * Preventative control example: Consider implementing the service-specific VPC endpoint policy, [ecr.api_endpoint_policy.json](https://github.com/aws-samples/data-perimeter-policy-examples/blob/main/vpc_endpoint_policies/ecr.api_endpoint_policy.json), which lists service-owned repositories in the `Resource` element. See [Service-owned resources](https://github.com/aws-samples/data-perimeter-policy-examples/blob/main/service_owned_resources.md) for a list of resources that AWS services own and that might be accessed from your networks.
 
+## CreatePullThroughCacheRule
+### Configuration of a non-AWS resource
+
+**Perimeter type applicability**: resource perimeter applied on identity.
+
+**Description**: [CreatePullThroughCacheRule](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_CreatePullThroughCacheRule.html) allows you to specify a non-AWS upstream registry, such as Docker Hub or GitHub Container Registry, as the value for the `upstreamRegistryUrl` request parameter. Because the subsequent requests against the non-AWS upstream registry are not governed by IAM, they are not restricted with `aws:ResourceOrgID` implemented in an SCP.
+
+**Additional controls**:
+
+If you want to restrict access to trusted resources, consider implementing these additional controls:
+* Proactive control example: Consider implementing CloudFormation Hooks to help prevent developers from specifying the [UpstreamRegistryUrl](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecr-pullthroughcacherule.html#cfn-ecr-pullthroughcacherule-upstreamregistryurl) property that does not belong to your organization for the [AWS::ECR::PullThroughCacheRule](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ecr-pullthroughcacherule.html) resource.
+* Detective control example: Consider using CloudTrail management events to monitor the [CreatePullThroughCacheRule](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_CreatePullThroughCacheRule.html) API calls in your environment (specifically, the [upstreamRegistryUrl](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_CreatePullThroughCacheRule.html#ECR-CreatePullThroughCacheRule-request-upstreamRegistryUrl) request parameter). If necessary, remediate with the responsive controls of your choice.
+
 ## GetDownloadUrlForLayer
 ### S3 presigned URLs created by service principals
 
-**Perimeter type applicability**: network perimeter on resource.
+**Perimeter type applicability**: network perimeter applied on resource.
 
 **Description**: [GetDownloadUrlForLayer](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_GetDownloadUrlForLayer.html) returns an Amazon S3 presigned URL that users can use to download Amazon ECR private image layers from service-owned buckets. The presigned URL is created with the Amazon ECR service account identity.
 
@@ -75,6 +88,8 @@ If you want to restrict access to trusted resources, consider implementing these
 
 ## List of service APIs reviewed against data perimeter control objectives
 
+The service APIs covered in this review are based on botocore version [1.43.29](https://github.com/boto/botocore/tree/1.43.29/botocore).
+
 * BatchCheckLayerAvailability
 * BatchDeleteImage
 * BatchGetImage
@@ -87,8 +102,11 @@ If you want to restrict access to trusted resources, consider implementing these
 * DeleteRegistryPolicy
 * DeleteRepository
 * DeleteRepositoryPolicy
+* DeleteSigningConfiguration
+* DeregisterPullTimeUpdateExclusion
 * DescribeImageReplicationStatus
 * DescribeImageScanFindings
+* DescribeImageSigningStatus
 * DescribeImages
 * DescribePullThroughCacheRules
 * DescribeRegistry
@@ -102,8 +120,11 @@ If you want to restrict access to trusted resources, consider implementing these
 * GetRegistryPolicy
 * GetRegistryScanningConfiguration
 * GetRepositoryPolicy
+* GetSigningConfiguration
 * InitiateLayerUpload
+* ListImageReferrers
 * ListImages
+* ListPullTimeUpdateExclusions
 * ListTagsForResource
 * PutAccountSetting
 * PutImageScanningConfiguration
@@ -112,6 +133,8 @@ If you want to restrict access to trusted resources, consider implementing these
 * PutRegistryPolicy
 * PutRegistryScanningConfiguration
 * PutReplicationConfiguration
+* PutSigningConfiguration
+* RegisterPullTimeUpdateExclusion
 * SetRepositoryPolicy
 * StartImageScan
 * StartLifecyclePolicyPreview
