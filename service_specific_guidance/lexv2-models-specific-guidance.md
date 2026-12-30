@@ -40,7 +40,7 @@ If you want to restrict access to expected networks, consider implementing these
 ## CreateUploadUrl
 ### S3 presigned URLs created by service principals
 
-**Perimeter type applicability**: network perimeter on resource.
+**Perimeter type applicability**: network perimeter applied on resource.
 
 **Description**: [CreateUploadUrl](https://docs.aws.amazon.com/lexv2/latest/APIReference/API_CreateUploadUrl.html) returns an Amazon S3 presigned URL that users can use to upload the zip archive to a service-owned bucket when importing a bot or a bot locale. The presigned URL is created with the Amazon Lex V2 service principal.
 
@@ -53,7 +53,7 @@ If you want to restrict access to expected networks, consider implementing these
 ## DescribeExport
 ### S3 presigned URLs created by service principals
 
-**Perimeter type applicability**: network perimeter on resource.
+**Perimeter type applicability**: network perimeter applied on resource.
 
 **Description**: [DescribeExport](https://docs.aws.amazon.com/lexv2/latest/APIReference/API_DescribeExport.html) returns an Amazon S3 presigned URL that users can use to download a bot or bot locale archive from a service-owned bucket. The presigned URL is created with the Amazon Lex V2 service principal.
 
@@ -84,6 +84,8 @@ If you want to restrict access to expected networks, consider implementing these
 
 ## List of service APIs reviewed against data perimeter control objectives
 
+The service APIs covered in this review are based on botocore version [1.44.11](https://github.com/boto/botocore/tree/1.44.11/botocore).
+
 * BatchCreateCustomVocabularyItem
 * BatchDeleteCustomVocabularyItem
 * BatchUpdateCustomVocabularyItem
@@ -102,6 +104,7 @@ If you want to restrict access to expected networks, consider implementing these
 * CreateUploadUrl
 * DeleteBot
 * DeleteBotAlias
+* DeleteBotAnalyzerRecommendation
 * DeleteBotLocale
 * DeleteBotReplica
 * DeleteBotVersion
@@ -115,6 +118,7 @@ If you want to restrict access to expected networks, consider implementing these
 * DeleteUtterances
 * DescribeBot
 * DescribeBotAlias
+* DescribeBotAnalyzerRecommendation
 * DescribeBotLocale
 * DescribeBotRecommendation
 * DescribeBotReplica
@@ -133,6 +137,7 @@ If you want to restrict access to expected networks, consider implementing these
 * ListAggregatedUtterances
 * ListBotAliasReplicas
 * ListBotAliases
+* ListBotAnalyzerHistory
 * ListBotLocales
 * ListBotRecommendations
 * ListBotReplicas
@@ -162,6 +167,7 @@ If you want to restrict access to expected networks, consider implementing these
 * ListUtteranceAnalyticsData
 * ListUtteranceMetrics
 * SearchAssociatedTranscripts
+* StartBotAnalyzer
 * StartBotRecommendation
 * StartImport
 * StartTestExecution

@@ -20,6 +20,8 @@ The following table specifies whether additional considerations apply to a speci
 
 ## List of service APIs reviewed against data perimeter control objectives
 
+The service APIs covered in this review are based on botocore version [1.44.11](https://github.com/boto/botocore/tree/1.44.11/botocore).
+
 * DeleteSession
 * GetSession
 * PutSession

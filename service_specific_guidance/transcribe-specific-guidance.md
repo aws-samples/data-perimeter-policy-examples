@@ -20,7 +20,7 @@ The following table specifies whether additional considerations apply to a speci
 
 ## List of service APIs reviewed against data perimeter control objectives
 
-The service APIs covered in this review are based on botocore version [1.43.29](https://github.com/boto/botocore/tree/1.43.29/botocore).
+The service APIs covered in this review are based on botocore version [1.44.11](https://github.com/boto/botocore/tree/1.44.11/botocore).
 
 * CreateCallAnalyticsCategory
 * CreateLanguageModel
@@ -60,8 +60,10 @@ The service APIs covered in this review are based on botocore version [1.43.29](
 * StartMedicalTranscriptionJob
 * StartTranscriptionJob
 * TagResource
+* TranscribeAudio
 * UntagResource
 * UpdateCallAnalyticsCategory
+* UpdateLanguageModel
 * UpdateMedicalVocabulary
 * UpdateVocabulary
 * UpdateVocabularyFilter
