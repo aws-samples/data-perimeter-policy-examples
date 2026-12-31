@@ -18,6 +18,7 @@
             "neptune-db:*",
             "kafka-cluster:*",
             "elasticfilesystem:client*",
+            "s3files:Client*",
             "rds-db:connect",
             "s3-outposts:*",
             "iam:PassRole",

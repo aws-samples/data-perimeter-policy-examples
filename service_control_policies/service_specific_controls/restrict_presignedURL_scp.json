@@ -21,7 +21,8 @@
         "cloudformation:CreateStack",
         "cloudformation:CreateStackSet",
         "cloudformation:UpdateStack",
-        "cloudformation:UpdateStackSet"
+        "cloudformation:UpdateStackSet",
+        "wellarchitected:GetAgentOrganizationalReportData"
       ],
       "Resource": "*",
       "Condition": {

@@ -163,3 +163,11 @@ This statement is included in the [restrict_untrusted_resources_scp](restrict_un
 ### "Sid": "PreventUntrustedBedrockGatewayIdP"
 
 This statement is included in the [restrict_untrusted_endpoints_scp](restrict_untrusted_endpoints_scp.json) and prevents users from configuring untrusted identity provider discovery URLs for the Amazon Bedrock AgentCore Gateway. 
+
+### "Sid": "PreventUntrustedWellArchitectedJiraIntegration"
+
+This statement is included in the [restrict_untrusted_endpoints_scp](restrict_untrusted_endpoints_scp.json) and prevents users from linking an AWS account to a Jira site with the AWS Well-Architected Tool Connector for Jira. See [Setting up the connector](https://docs.aws.amazon.com/wellarchitected/latest/userguide/setting-up-jira.html) for more details.
+
+### "Sid": "PreventUntrustedContinuumIntegration"
+
+This statement is included in the [restrict_untrusted_endpoints_scp](restrict_untrusted_endpoints_scp.json) and prevents users from creating integrations between AWS Continuum and source providers other than Amazon S3, such as GitHub and GitLab. The statement uses the `Null` condition operator with the `continuum:S3BucketName` condition key, which is present only in requests that create Amazon S3 integrations. See [Integrations](https://docs.aws.amazon.com/continuum/latest/userguide/integrations.html) for more details.

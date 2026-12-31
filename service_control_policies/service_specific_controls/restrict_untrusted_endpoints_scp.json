@@ -151,6 +151,35 @@
                "aws:PrincipalTag/dp:exclude:resource": "true"
             }
          }
+      },
+      {
+         "Sid": "PreventUntrustedWellArchitectedJiraIntegration",
+         "Effect": "Deny",
+         "Action": [
+            "wellarchitected:ConfigureIntegration"
+         ],
+         "Resource": "*",
+         "Condition": {
+            "StringNotEqualsIfExists": {
+               "aws:PrincipalTag/dp:exclude:resource": "true"
+            }
+         }
+      },
+      {
+         "Sid": "PreventUntrustedContinuumIntegration",
+         "Effect": "Deny",
+         "Action": [
+            "continuum:CreateIntegration"
+         ],
+         "Resource": "*",
+         "Condition": {
+            "Null": {
+               "continuum:S3BucketName": "true"
+            },
+            "StringNotEqualsIfExists": {
+               "aws:PrincipalTag/dp:exclude:resource": "true"
+            }
+         }
       }
    ]
 }

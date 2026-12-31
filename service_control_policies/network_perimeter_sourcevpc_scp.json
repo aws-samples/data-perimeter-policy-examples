@@ -18,8 +18,12 @@
             "neptune-db:*",
             "kafka-cluster:*",
             "elasticfilesystem:client*",
+            "s3files:Client*",
             "rds-db:connect",
             "s3-outposts:*",
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents",
             "iam:PassRole",
             "elasticache:Connect"
          ],

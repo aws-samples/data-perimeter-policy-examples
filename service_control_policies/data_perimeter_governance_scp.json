@@ -72,7 +72,11 @@
             "globalaccelerator:CreateCrossAccountAttachment",
             "cloud9:CreateEnvironmentMembership",
             "connect:BatchAssociateAnalyticsDataSet",
-            "redshift-serverless:PutResourcePolicy"
+            "redshift-serverless:PutResourcePolicy",
+            "wellarchitected:CreateWorkloadShare",
+            "wellarchitected:CreateLensShare",
+            "wellarchitected:CreateProfileShare",
+            "wellarchitected:CreateTemplateShare"
          ],
          "Resource": "*",
          "Condition": {
@@ -162,6 +166,24 @@
             },
             "StringEquals": {
                "lambda:FunctionUrlAuthType": "NONE"
+            }
+         }
+      },
+      {
+         "Sid": "PreventLambdaWebFunctionAuthApplicationManaged",
+         "Effect": "Deny",
+         "Action": [
+            "lambda:CreateWebFunction",
+            "lambda:CreateWebFunctionEndpoint",
+            "lambda:UpdateWebFunctionEndpoint"
+         ],
+         "Resource": "*",
+         "Condition": {
+            "StringNotEqualsIfExists": {
+               "aws:PrincipalTag/dp:exclude:identity": "true"
+            },
+            "StringEquals": {
+               "lambda:Request/WebFunctionAuthType": "ApplicationManaged"
             }
          }
       },
